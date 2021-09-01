@@ -1,0 +1,59 @@
+package ca.maria.kiloconverter
+
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.view.View
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Button
+import kotlin.math.pow
+import android.view.View.VISIBLE
+import android.widget.LinearLayout
+import androidx.constraintlayout.widget.ConstraintSet
+
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val inputWeight= findViewById<EditText>(R.id.editTextWeight)
+        val inputHeight= findViewById<EditText>(R.id.editTextHeight)
+        val result= findViewById<TextView>(R.id.textViewResult)
+        //val resultView:=findViewById<ConstraintSet>(R.id.textViewResult)
+        val outputRecommendation= findViewById<TextView>(R.id.textViewRecommendation)
+
+        val calculateButton= findViewById<Button>(R.id.calculateButton)
+
+        calculateButton.setOnClickListener(){
+            val inputWeightDouble=inputWeight.text.toString().toDouble()
+            val inputHeightDouble=inputHeight.text.toString().toDouble()
+
+            //The system should not accept weights more than 300kg or less than 10 kg
+            //The system should not accept heights more than 2.2 meters or less than 0.2 meters.
+            if(inputWeight.text.toString().isNotEmpty() && inputHeight.text.toString().isNotEmpty()){
+                if(inputWeightDouble>300 && inputWeightDouble<10){
+                    //error message
+                }
+                if(inputHeightDouble>2.2 && inputHeightDouble<0.2){
+                    //error message
+
+                }
+                else{
+                    val BMIResult = String.format("%.2f", inputWeightDouble/(inputHeightDouble.pow(2)))
+                    result.text=BMIResult
+                    //resultView.visibility= VISISBLE
+                }
+            }
+
+        }
+
+    }
+
+
+    fun displayRecommendation(view:View){
+
+    }
+}
