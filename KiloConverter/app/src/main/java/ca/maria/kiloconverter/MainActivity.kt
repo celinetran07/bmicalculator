@@ -35,17 +35,22 @@ class MainActivity : AppCompatActivity() {
             //The system should not accept heights more than 2.2 meters or less than 0.2 meters.
             if(inputWeight.text.toString().isNotEmpty() && inputHeight.text.toString().isNotEmpty()){
                 if(inputWeightDouble>300 && inputWeightDouble<10){
-                    //error message
+                    inputWeight.error = ("Weigth is incorrect.")
                 }
                 if(inputHeightDouble>2.2 && inputHeightDouble<0.2){
-                    //error message
+                    inputWeight.error = ("Heigth is incorrect.")
 
                 }
-                else{
-                    val BMIResult = String.format("%.2f", inputWeightDouble/(inputHeightDouble.pow(2)))
-                    result.text=BMIResult
+                else {
+                    val BMIResult =
+                        String.format("%.2f", inputWeightDouble / (inputHeightDouble.pow(2)))
+                    result.text = BMIResult
                     //resultView.visibility= VISISBLE
                 }
+            }
+            else {
+                inputWeight.error = ("Weigth can't be 0kg.")
+                inputWeight.error = ("Heigth can't be 0m.")
             }
 
         }
