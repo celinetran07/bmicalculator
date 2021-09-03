@@ -19,6 +19,8 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+
+
         val inputWeight= findViewById<EditText>(R.id.editTextWeight)
         val inputHeight= findViewById<EditText>(R.id.editTextHeight)
         val result= findViewById<TextView>(R.id.textViewResult)
@@ -42,9 +44,9 @@ class MainActivity : AppCompatActivity() {
 
                 }
                 else {
-                    val BMIResult =
-                        String.format("%.2f", inputWeightDouble / (inputHeightDouble.pow(2)))
+                    val BMIResult = String.format("%.2f", inputWeightDouble / (inputHeightDouble.pow(2)))
                     result.text = BMIResult
+                    outputRecommendation.text = "According to the Singaporean health risk analysis : ${displayRecommendation(BMIResult.toDouble())}"
                     //resultView.visibility= VISISBLE
                 }
             }
@@ -58,7 +60,17 @@ class MainActivity : AppCompatActivity() {
     }
 
 
-    fun displayRecommendation(view:View){
-
+    fun displayRecommendation(BMIResult : Double):String{
+    var bmiRec=""
+    if(BMIResult<18.5) {
+        bmiRec="Possible nutritional deficiency and osteoporosis."
+    }else if(BMIResult>18.5 && BMIResult<22.9){
+        bmiRec="Low risk (healthy range)."
+    }else if(BMIResult>23 && BMIResult<27.4){
+        bmiRec="Moderate risk of developing heart disease, high blood pressure, stroke, diabetes mellitus."
+    }else{
+        bmiRec="High risk of developing heart disease, high blood pressure, stroke, diabetes mellitus. Metabolic Syndrome."
+    }
+    return bmiRec
     }
 }
