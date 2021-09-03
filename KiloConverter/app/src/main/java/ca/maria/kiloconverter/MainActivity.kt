@@ -2,6 +2,7 @@ package ca.maria.kiloconverter
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.TextView
@@ -30,30 +31,38 @@ class MainActivity : AppCompatActivity() {
         val calculateButton= findViewById<Button>(R.id.calculateButton)
 
         calculateButton.setOnClickListener(){
-            val inputWeightDouble=inputWeight.text.toString().toDouble()
-            val inputHeightDouble=inputHeight.text.toString().toDouble()
+            //val inputWeightDouble=inputWeight.text.toString().toDouble()
+            //val inputHeightDouble=inputHeight.text.toString().toDouble()
 
             //The system should not accept weights more than 300kg or less than 10 kg
             //The system should not accept heights more than 2.2 meters or less than 0.2 meters.
-            if(inputWeight.text.toString().isNotEmpty() && inputHeight.text.toString().isNotEmpty()){
-                if(inputWeightDouble>300 && inputWeightDouble<10){
-                    inputWeight.error = ("Weigth is incorrect.")
-                }
-                if(inputHeightDouble>2.2 && inputHeightDouble<0.2){
-                    inputWeight.error = ("Heigth is incorrect.")
 
-                }
-                else {
+            var weightTotal=0.0
+            var heightTotal=0.0
+
+
+
+            if(inputWeight.text.toString().isNotEmpty() && inputHeight.text.toString().isNotEmpty()){
+                val inputWeightDouble=inputWeight.text.toString().toDouble()
+                val inputHeightDouble=inputHeight.text.toString().toDouble()
+                println("weight is $inputWeightDouble")
+                println("height is $inputHeightDouble")
+
+                if((inputWeightDouble>300.0 || inputWeightDouble<10.0) || (inputHeightDouble>2.2 || inputHeightDouble<0.2)){
+                    result.text = "NULL"
+                    outputRecommendation.text = "Incorrect weight or height."
+                } else {
                     val BMIResult = String.format("%.2f", inputWeightDouble / (inputHeightDouble.pow(2)))
                     result.text = BMIResult
                     outputRecommendation.text = "According to the Singaporean health risk analysis : ${displayRecommendation(BMIResult.toDouble())}"
-                    //resultView.visibility= VISISBLE
+
                 }
             }
             else {
-                inputWeight.error = ("Weigth can't be 0kg.")
-                inputWeight.error = ("Heigth can't be 0m.")
+                result.text = "NULL"
+                outputRecommendation.text = "Values cannot be zero."
             }
+
 
         }
 
@@ -73,4 +82,5 @@ class MainActivity : AppCompatActivity() {
     }
     return bmiRec
     }
+
 }
