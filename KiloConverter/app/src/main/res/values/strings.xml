@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">BMI Calculator</string>
+    <string name="weight_text">1. Enter weight (kg)</string>
+    <string name="height_text">2. Enter height (m)</string>
+    <string name="recommendation_low">Possible nutritional deficiency and osteoporosis.</string>
+    <string name="recommendation_normal">Low risk (healthy range).</string>
+    <string name="recommendation_moderate">Moderate risk of developing heart disease, high blood pressure, stroke, diabetes mellitus.</string>
+    <string name="recommendation_high">High risk of developing heart disease, high blood pressure, stroke, diabetes mellitus. Metabolic Syndrome.</string>
+    <string name="recommendation_nullValues">Values cannot be null.</string>
+    <string name="recommendation_wrongValues">Incorrect weight or height.</string>
+    <string name="recommendation_filler">BMI Status</string>
+    <string name="result_filler">Result</string>
+    <string name="null_values">NULL</string>
+    <string name="header_recommendation">According to the Singaporean health risk analysis : </string>
 </resources>
